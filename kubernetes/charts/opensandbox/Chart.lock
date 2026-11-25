@@ -1,12 +1,12 @@
 dependencies:
 - name: opensandbox-controller
   repository: file://../opensandbox-controller
-  version: 0.2.1
+  version: 0.2.2
 - name: opensandbox-server
   repository: file://../opensandbox-server
-  version: 0.2.3
+  version: 0.2.4
 - name: opensandbox-node-agent
   repository: file://../opensandbox-node-agent
   version: 0.1.0
-digest: sha256:d20747bc9fd246b7eda54890ac076f7a73d6bc4ec4c8b798fc2dfdeb8efdd6a6
-generated: "2026-09-02T10:47:20.355318+02:00"
+digest: sha256:5a18c8a1721cc4b26541ad30a82a0d1280c4f004fbf4f7e639fe7d9ce756a2be
+generated: "2026-11-25T18:59:33.209316+07:00"

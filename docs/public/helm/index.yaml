@@ -14,7 +14,53 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.2.3
-    created: "2026-09-02T09:16:11.912473685Z"
+    created: "2026-11-25T18:59:59.289043+07:00"
+    dependencies:
+    - name: opensandbox-controller
+      repository: file://../opensandbox-controller
+      version: 0.2.2
+    - name: opensandbox-server
+      repository: file://../opensandbox-server
+      version: 0.2.4
+    - condition: opensandbox-node-agent.enabled
+      name: opensandbox-node-agent
+      repository: file://../opensandbox-node-agent
+      version: 0.1.0
+    description: All-in-one Helm chart for deploying OpenSandbox controller and server
+    digest: da4a75cddd399ae6eacc751e6a957183e943f7651f437662f05741ad219b9ee0
+    home: https://github.com/opensandbox-group/OpenSandbox
+    keywords:
+    - sandbox
+    - kubernetes
+    - operator
+    - api
+    - lifecycle
+    - batchsandbox
+    kubeVersion: '>=1.21.1-0'
+    maintainers:
+    - email: opensandbox@example.com
+      name: OpenSandbox Team
+    name: opensandbox
+    sources:
+    - https://github.com/opensandbox-group/OpenSandbox/tree/main/kubernetes
+    type: application
+    urls:
+    - https://jaluma.github.io/OpenSandbox/helm/opensandbox-0.2.6.tgz
+    version: 0.2.6
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Helm Repository
+          url: https://jaluma.github.io/OpenSandbox/helm
+        - name: Documentation
+          url: https://github.com/opensandbox-group/OpenSandbox/blob/main/kubernetes/README.md
+        - name: Support
+          url: https://github.com/opensandbox-group/OpenSandbox/issues
+      artifacthub.io/prerelease: "false"
+    apiVersion: v2
+    appVersion: 0.2.3
+    created: "2026-11-25T18:59:59.28777+07:00"
     dependencies:
     - name: opensandbox-controller
       repository: file://../opensandbox-controller
@@ -60,7 +106,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.2.3
-    created: "2026-09-02T09:16:11.909538798Z"
+    created: "2026-11-25T18:59:59.285613+07:00"
     dependencies:
     - name: opensandbox-controller
       repository: file://../opensandbox-controller
@@ -102,7 +148,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.2.3
-    created: "2026-09-02T09:16:11.908051768Z"
+    created: "2026-11-25T18:59:59.284704+07:00"
     dependencies:
     - name: opensandbox-controller
       repository: file://../opensandbox-controller
@@ -144,7 +190,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.2.2
-    created: "2026-09-02T09:16:11.906673151Z"
+    created: "2026-11-25T18:59:59.283874+07:00"
     dependencies:
     - name: opensandbox-controller
       repository: file://../opensandbox-controller
@@ -186,7 +232,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.2.1
-    created: "2026-09-02T09:16:11.905275298Z"
+    created: "2026-11-25T18:59:59.283031+07:00"
     dependencies:
     - name: opensandbox-controller
       repository: file://../opensandbox-controller
@@ -228,7 +274,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-09-02T09:16:11.903745017Z"
+    created: "2026-11-25T18:59:59.281417+07:00"
     dependencies:
     - name: opensandbox-controller
       repository: file://../opensandbox-controller
@@ -257,4 +303,4 @@ entries:
     urls:
     - https://jaluma.github.io/OpenSandbox/helm/opensandbox-0.2.0.tgz
     version: 0.2.0
-generated: "2026-09-02T09:16:11.900697081Z"
+generated: "2026-11-25T18:59:59.279319+07:00"

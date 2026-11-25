@@ -26,9 +26,10 @@ rules:
   - apiGroups: [""]
     resources: ["namespaces"]
     verbs: ["get", "list"]
-  - apiGroups: [""]
-    resources: ["secrets"]
-    verbs: ["create", "delete", "get"]
+  # NOTE: no `secrets` grant — the server code never calls the Kubernetes Secret API, so a
+  # cluster-wide secrets grant here only widened the blast radius of a server compromise. If a
+  # future version needs to manage sandbox secrets, add a namespaced Role scoped to the runtime
+  # namespace(s), not a cluster-wide ClusterRole.
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]
     verbs: ["create", "delete", "get", "list", "patch"]

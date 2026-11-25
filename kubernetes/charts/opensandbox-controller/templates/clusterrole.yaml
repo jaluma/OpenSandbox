@@ -82,14 +82,10 @@ rules:
   - get
   - list
   - watch
-- apiGroups:
-  - ""
-  resources:
-  - secrets
-  verbs:
-  - get
-  - list
-  - watch
+# NOTE: no `secrets` grant — the controller code never reads the Kubernetes Secret API (the
+# cache/field-index only watch Pods and BatchSandbox), so this cluster-wide secrets:get,list,watch
+# grant was unused and only widened the blast radius of a controller compromise. If a future
+# version needs secrets, scope it to the namespace(s) the controller actually operates in.
 - apiGroups:
   - batch
   resources:
