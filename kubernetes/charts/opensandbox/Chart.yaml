@@ -16,7 +16,7 @@ apiVersion: v2
 name: opensandbox
 description: All-in-one Helm chart for deploying OpenSandbox controller and server
 type: application
-version: 0.2.6
+version: 0.2.7
 appVersion: "0.2.3"
 
 keywords:
@@ -43,7 +43,7 @@ dependencies:
     version: "0.2.2"
     repository: "file://../opensandbox-controller"
   - name: opensandbox-server
-    version: "0.2.4"
+    version: "0.2.5"
     repository: "file://../opensandbox-server"
   - name: opensandbox-node-agent
     version: "0.1.0"

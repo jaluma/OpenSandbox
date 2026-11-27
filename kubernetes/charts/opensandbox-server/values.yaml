@@ -50,6 +50,10 @@ server:
       cpu: "1"
       memory: 4Gi
 
+  # -- Port the server process listens on inside the container. A non-privileged port (>=1024) so
+  # the server can run non-root without NET_BIND_SERVICE; the Service still exposes 80 via its named
+  # targetPort. Keep this in sync with the `port` in configToml below.
+  containerPort: 8080
   service:
     # -- Service type for the server. Set to NodePort or LoadBalancer to reach the server from outside the cluster.
     type: ClusterIP
@@ -60,16 +64,38 @@ server:
   tolerations: []
   # -- Affinity for the server pod.
   affinity: {}
-  # -- Additional volume mounts for the server container.
-  volumeMounts: []
+  # -- Additional volume mounts for the server container. A writable HOME is mounted here so the
+  # server (running non-root) can create its SQLite snapshot DB and logs under $HOME, which default
+  # to Path.home() (/.opensandbox, ~/logs) — unwritable for a home-less uid.
+  volumeMounts:
+    - name: home
+      mountPath: /home/opensandbox
   # -- Additional volumes for the server pod.
-  volumes: []
+  volumes:
+    - name: home
+      emptyDir: {}
+  # -- Extra environment for the server container. HOME points at the writable mount above so the
+  # non-root process resolves Path.home() to a writable directory.
+  env:
+    - name: HOME
+      value: /home/opensandbox
   # -- Node selector for the server pod.
   nodeSelector: {}
-  # -- Pod-level security context for the server pod.
-  podSecurityContext: {}
-  # -- Container-level security context for the server container.
-  containerSecurityContext: {}
+  # -- Pod-level security context for the server pod. Runs non-root (the server is a Go API
+  # process and does not need root) with a RuntimeDefault seccomp profile.
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  # -- Container-level security context for the server container. All capabilities dropped (the
+  # server listens on the non-privileged containerPort above, so it needs none).
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - "ALL"
   # -- Extra annotations for the server pod.
   podAnnotations: {}
   # -- Extra labels for the server pod.
@@ -138,10 +164,20 @@ server:
       existingSecret: ""
     # -- Node selector for the ingress gateway pod.
     nodeSelector: {}
-    # -- Pod-level security context for the ingress gateway pod.
-    podSecurityContext: {}
-    # -- Container-level security context for the ingress gateway container.
-    containerSecurityContext: {}
+    # -- Pod-level security context for the ingress gateway pod. Runs non-root with a RuntimeDefault
+    # seccomp profile (the gateway is a Go proxy binding a high port, so it needs no privileges).
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 65532
+      runAsGroup: 65532
+      seccompProfile:
+        type: RuntimeDefault
+    # -- Container-level security context for the ingress gateway container. All capabilities dropped.
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - "ALL"
     # -- Extra annotations for the ingress gateway pod.
     podAnnotations: {}
     # -- Extra labels for the ingress gateway pod.
@@ -159,7 +195,7 @@ server:
 configToml: |
   [server]
   host = "0.0.0.0"
-  port = 80
+  port = 8080
   api_key = ""
 
   [log]

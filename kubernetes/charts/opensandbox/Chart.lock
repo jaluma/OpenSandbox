@@ -4,9 +4,9 @@ dependencies:
   version: 0.2.2
 - name: opensandbox-server
   repository: file://../opensandbox-server
-  version: 0.2.4
+  version: 0.2.5
 - name: opensandbox-node-agent
   repository: file://../opensandbox-node-agent
   version: 0.1.0
-digest: sha256:5a18c8a1721cc4b26541ad30a82a0d1280c4f004fbf4f7e639fe7d9ce756a2be
-generated: "2026-11-25T18:59:33.209316+07:00"
+digest: sha256:a25c32ba6b8114f8d0f71a5b33a916b3fe13ea4c296daf45e55408da04a4f63d
+generated: "2026-11-27T20:18:34.969411+07:00"

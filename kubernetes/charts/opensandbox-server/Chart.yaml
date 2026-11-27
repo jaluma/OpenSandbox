@@ -16,7 +16,7 @@ apiVersion: v2
 name: opensandbox-server
 description: OpenSandbox Lifecycle API server for sandbox creation and management
 type: application
-version: 0.2.4
+version: 0.2.5
 appVersion: "0.2.3"
 # execd bootstrap.sh installed to /opt/opensandbox (flattened from /opt/opensandbox/bin)
 
